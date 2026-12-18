@@ -1,0 +1,152 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101c32">
+<title>ÉLAN — La rencontre autrement</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0d1728;color:#f8f5ed;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{padding:25px 22px 18px;background:#101c32;border-bottom:1px solid #293852}
+.logo{font-size:30px;font-weight:800;letter-spacing:5px;color:#e5c77e}
+header p{color:#bdc6d5;font-size:13px}
+main{max-width:520px;margin:auto;padding:20px}
+h1{font-size:25px;margin:8px 0}
+.sub{color:#aab5c6;font-size:14px;line-height:1.5}
+.stats{display:flex;gap:10px;margin:20px 0}
+.stat{background:#1b2b43;border-radius:13px;padding:13px;flex:1}
+.stat strong{display:block;color:#e5c77e;font-size:23px}
+.stat span{font-size:11px;color:#c1cada}
+.tabs{display:flex;gap:7px;margin:22px 0}
+.tabs button{flex:1;padding:12px 4px;border:1px solid #39465b;background:#17253a;color:#cbd2df;border-radius:10px;font-weight:600}
+.tabs button.active{background:#e5c77e;color:#172033;border-color:#e5c77e}
+.card{background:#17263d;border:1px solid #34445c;border-radius:20px;padding:18px;margin-top:12px}
+.photo{height:220px;border-radius:15px;background:linear-gradient(145deg,#344b68,#192a42);display:flex;align-items:center;justify-content:center;flex-direction:column;color:#e5c77e;font-size:58px}
+.photo small{font-size:12px;color:#d4dbea;margin-top:10px}
+.tag{display:inline-block;background:#293b55;color:#e5c77e;padding:6px 10px;border-radius:20px;font-size:11px;margin:4px 3px 4px 0}
+.reason{color:#c6cfdd;font-size:14px;line-height:1.5}
+.actions{display:flex;gap:10px;margin-top:17px}
+button{cursor:pointer}
+.actions button,.gold{flex:1;padding:14px;border:0;border-radius:11px;font-weight:700;font-size:14px}
+.pass{background:#344258;color:white}
+.gold{background:#e5c77e;color:#172033}
+.surprise{border:1px solid #a98b4c;background:linear-gradient(145deg,#26354d,#172238);text-align:center;padding:22px;border-radius:18px;margin-top:20px}
+.crown{font-size:36px;color:#e5c77e}
+.price{font-size:29px;font-weight:800;color:#e5c77e;margin:10px}
+.section{display:none}
+.section.active{display:block}
+nav{position:sticky;bottom:0;background:#101c32;border-top:1px solid #34445c;display:flex;justify-content:space-around;padding:13px 5px}
+nav button{background:none;border:0;color:#bdc6d5;font-size:12px}
+nav button.active{color:#e5c77e}
+footer{text-align:center;color:#8390a5;font-size:11px;padding:18px}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">ÉLAN</div>
+ <p>LA RENCONTRE, AUTREMENT.</p>
+</header>
+<main>
+ <section id="home" class="section active">
+  <h1>Pas un défilé. Un déclic.</h1>
+  <p class="sub">Des rencontres choisies pour créer de vraies connexions.</p>
+  <div class="stats">
+   <div class="stat"><strong>3 + 1</strong><span>Déclics du jour</span></div>
+   <div class="stat"><strong>13</strong><span>Profils Explorer gratuits</span></div>
+  </div>
+  <h2>Tes Déclics du jour ✨</h2>
+  <p class="sub">Une sélection pensée autour de tes affinités.</p>
+  <div class="card">
+   <div class="photo">♡<small>Portrait de démonstration</small></div>
+   <p class="tag">PROFIL ÉVIDENCE</p>
+   <h2 id="name">Julie, 28 ans</h2>
+   <p class="sub" id="city">Metz</p>
+   <p class="reason" id="reason">Vous aimez tous les deux les voyages et recherchez une relation complice.</p>
+   <div id="interests">
+    <span class="tag">Voyages</span><span class="tag">Cuisine</span><span class="tag">Nature</span>
+   </div>
+   <div class="card">
+    <p class="tag">IDÉE DE CONVERSATION</p>
+    <p id="question">Quelle destination te fait rêver depuis longtemps ?</p>
+   </div>
+   <div class="actions">
+    <button class="pass" onclick="nextProfile()">Passer</button>
+    <button class="gold" onclick="likeProfile()">♡ Intéressé</button>
+   </div>
+   <p id="feedback" class="sub"></p>
+  </div>
+  <div class="surprise">
+   <div class="crown">♛</div>
+   <h2>La Surprise ÉLAN</h2>
+   <p class="sub">Une rencontre inattendue, sélectionnée selon tes critères essentiels.</p>
+   <div class="price">3,99 €</div>
+   <button class="gold" onclick="alert('Démonstration : aucun paiement réel.')">Débloquer ma surprise</button>
+   <p class="sub">Achat ponctuel, sans renouvellement automatique.</p>
+  </div>
+ </section>
+ <section id="explore" class="section">
+  <h1>Explorer</h1>
+  <p class="sub">Découvre jusqu'à 13 profils supplémentaires par jour avec l'offre gratuite.</p>
+  <div class="card">
+   <h2>De nouvelles rencontres</h2>
+   <p class="reason">Les profils doivent respecter tes préférences et la sélection réciproque.</p>
+   <button class="gold" onclick="alert('Explorer sera connecté au moteur de rencontres.')">Découvrir</button>
+  </div>
+ </section>
+ <section id="matches" class="section">
+  <h1>Mes rencontres</h1>
+  <p class="sub">Tes matchs apparaîtront ici lorsque deux personnes auront manifesté leur intérêt.</p>
+  <div class="card">♡<p>Aucun match pour le moment.</p></div>
+ </section>
+ <section id="profile" class="section">
+  <h1>Mon ÉLAN</h1>
+  <div class="card">
+   <h2>Mon profil</h2>
+   <p class="sub">Ta personnalité mérite d'être découverte.</p>
+   <p>Photos · Description · Intérêts · Préférences</p>
+   <button class="gold" onclick="alert('Édition du profil à construire.')">Modifier mon profil</button>
+  </div>
+  <div class="card">
+   <h2>Mon abonnement</h2>
+   <p class="sub">Gratuit · Plus · Premium</p>
+  </div>
+ </section>
+</main>
+<nav>
+ <button class="active" onclick="showTab('home',this)">✦<br>Découvrir</button>
+ <button onclick="showTab('explore',this)">⌕<br>Explorer</button>
+ <button onclick="showTab('matches',this)">♡<br>Rencontres</button>
+ <button onclick="showTab('profile',this)">♙<br>Profil</button>
+</nav>
+<footer>ÉLAN · 18 ans et plus · La rencontre, autrement.</footer>
+<script>
+const profiles=[
+ {name:"Julie, 28 ans",city:"Metz",reason:"Vous aimez tous les deux les voyages et recherchez une relation complice.",question:"Quelle destination te fait rêver depuis longtemps ?",tags:["Voyages","Cuisine","Nature"]},
+ {name:"Sarah, 30 ans",city:"Woippy",reason:"Vos personnalités sont différentes mais vos attentes semblent compatibles.",question:"Quelle chanson te met instantanément de bonne humeur ?",tags:["Musique","Cinéma","Voyages"]},
+ {name:"Camille, 27 ans",city:"Thionville",reason:"Vous partagez plusieurs passions et aimez les découvertes spontanées.",question:"Quel plat pourrais-tu manger toutes les semaines ?",tags:["Cuisine","Animaux","Nature"]},
+ {name:"Élodie, 29 ans",city:"Amnéville",reason:"Une découverte inattendue, avec des critères essentiels compatibles.",question:"Quelle sortie improviserais-tu demain ?",tags:["Sport","Musique","Sorties"]}
+];
+let index=0;
+function render(){
+ const p=profiles[index];
+ document.getElementById("name").textContent=p.name;
+ document.getElementById("city").textContent=p.city;
+ document.getElementById("reason").textContent=p.reason;
+ document.getElementById("question").textContent=p.question;
+ document.getElementById("interests").innerHTML=p.tags.map(t=>'<span class="tag">'+t+'</span>').join("");
+ document.getElementById("feedback").textContent="";
+}
+function nextProfile(){index=(index+1)%profiles.length;render()}
+function likeProfile(){document.getElementById("feedback").textContent="Intérêt enregistré dans cette démonstration. Un match exige un intérêt réciproque.";setTimeout(nextProfile,2200)}
+function showTab(id,button){
+ document.querySelectorAll(".section").forEach(s=>s.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+ document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+ button.classList.add("active");
+ window.scrollTo(0,0);
+}
+</script>
+</body>
+</html>
